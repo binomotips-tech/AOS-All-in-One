@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neon Signal Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#000;font-family:"Poppins",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;color:#fff;padding-bottom:50px}
+  .logo{width:160px;margin-bottom:15px;user-select:none}
+  .neon-title{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:35px;animation:glowwave 3s infinite linear}
+  @keyframes glowwave{
+    0%   {text-shadow:0 0 8px red,0 0 16px red,0 0 24px red;color:#fff}
+    25%  {text-shadow:0 0 8px blue,0 0 16px blue,0 0 24px blue;color:#fff}
+    50%  {text-shadow:0 0 10px red,0 0 22px red,0 0 34px red;color:#fff}
+    75%  {text-shadow:0 0 10px blue,0 0 22px blue,0 0 34px blue;color:#fff}
+    100% {text-shadow:0 0 8px red,0 0 16px red,0 0 24px red;color:#fff}
+  }
+  .menu{display:flex;flex-direction:column;gap:18px;align-items:center}
+  .neon-btn{width:220px;height:60px;border-radius:40px;border:2px solid #fff;font-size:18px;font-weight:700;text-transform:uppercase;cursor:pointer;color:#fff;background:transparent;position:relative;overflow:hidden;z-index:0}
+  .red{box-shadow:0 0 15px rgba(255,0,0,0.6);animation:redGlow 2s infinite alternate}
+  @keyframes redGlow{from{box-shadow:0 0 8px rgba(255,0,0,0.4),0 0 15px rgba(255,0,0,0.6)}to{box-shadow:0 0 20px rgba(255,0,0,0.8),0 0 40px rgba(255,0,0,0.9)}}
+  .blue{box-shadow:0 0 15px rgba(0,100,255,0.6);animation:blueGlow 2s infinite alternate}
+  @keyframes blueGlow{from{box-shadow:0 0 8px rgba(0,100,255,0.4),0 0 15px rgba(0,100,255,0.6)}to{box-shadow:0 0 20px rgba(0,100,255,0.8),0 0 40px rgba(0,100,255,0.9)}}
+  .neon-btn:hover{transform:scale(1.05);transition:transform .2s ease}
+  .get-password-btn{animation:zoomInOut 1.5s infinite ease-in-out}
+  @keyframes zoomInOut{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+  .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);backdrop-filter:blur(5px);z-index:1000;align-items:center;justify-content:center}
+  .modal-content{background:rgba(0,0,0,0.9);padding:20px;border-radius:10px;width:330px;height:270px}
+  .video-frame{width:100%;height:185px;border:2px solid #fff;box-shadow:0 0 15px rgba(0,100,255,0.6);border-radius:5px;animation:blueGlow 2s infinite alternate}
+  .modal-buttons{display:none;justify-content:space-between;margin-top:15px}
+  .modal-btn{width:150px;height:50px;border-radius:40px;border:2px solid #fff;font-size:16px;font-weight:700;text-transform:uppercase;cursor:pointer;color:#fff;background:#000;box-shadow:0 0 15px rgba(0,100,255,0.6);animation:blueGlow 2s infinite alternate;display:flex;align-items:center;justify-content:center;gap:8px}
+  .modal-btn:hover{transform:scale(1.05);transition:transform .2s ease}
+  .modal-btn.show{animation:slideUpShow 0.8s ease-out forwards}
+  @keyframes slideUpShow{0%{opacity:0;transform:translateY(20px) scale(0.8)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  .key-icon{width:20px;height:20px;position:relative;display:inline-block;animation:keyRotate 3s infinite linear}
+  .lock-icon{width:20px;height:20px;position:relative;display:inline-block;animation:lockShake 2.5s infinite ease-in-out}
+  @keyframes keyRotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  @keyframes lockShake{0%,100%{transform:rotate(0)}5%,45%,85%{transform:rotate(2deg)}15%,55%,95%{transform:rotate(-2deg)}}
+  .key-head{width:10px;height:10px;background:#fff;border-radius:2px;position:absolute;top:0;left:50%;transform:translateX(-50%);box-shadow:0 0 4px #fff}
+  .key-shaft{width:3px;height:14px;background:#fff;position:absolute;bottom:0;left:50%;transform:translateX(-50%);box-shadow:0 0 4px #fff}
+  .key-teeth{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:1px}
+  .key-teeth::before,.key-teeth::after{content:'';width:2px;height:3px;background:#fff;box-shadow:0 0 4px #fff}
+  .key-teeth::after{height:5px;margin-left:2px}
+  .lock-body{width:12px;height:14px;background:#fff;border-radius:2px 2px 4px 4px;position:absolute;bottom:2px;left:50%;transform:translateX(-50%);box-shadow:0 0 6px #fff}
+  .lock-hole{width:4px;height:4px;background:#333;border-radius:50%;position:absolute;top:5px;left:50%;transform:translateX(-50%)}
+  .play-message{display:none;color:#fff;font-size:14px;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+  <img class="logo" src="https://lh3.googleusercontent.com/d/1_1BRivXzYO9GntVWdBOCv_zFJkmO-9S5=w1000" alt="logo">
+  <div class="neon-title">All in One</div>
+
+  <div class="menu">
+    <button class="neon-btn red" onclick="window.location.href='https://liveallinone.netlify.app'">Live Signal</button>
+    <button class="neon-btn blue" onclick="window.location.href='https://futureallinone.netlify.app'">Future Signal</button>
+    <button class="neon-btn red" onclick="window.location.href='https://filterallinone.netlify.app'">Smart Filter</button>
+    <button class="neon-btn blue" onclick="window.location.href='https://qolallinone.netlify.app'">QUOTEX OTC BOT</button>
+    <button class="neon-btn red" onclick="window.location.href='https://cryptoidxallinone.netlify.app'">CRYPTO IDX R.T.S</button>
+    <button class="neon-btn blue" onclick="window.location.href='https://pokallinone.netlify.app'">POCKET O:P OTC</button>
+    <button class="neon-btn red get-password-btn" onclick="window.location.href='https://passwordallinone.netlify.app'">GET PASSWORD</button>
+  </div>
+
+  <div id="videoModal" class="modal">
+    <div class="modal-content">
+      <iframe id="ytPlayer" class="video-frame" src="https://www.youtube.com/embed/O1BPtfBQcJY?enablejsapi=1" allowfullscreen></iframe>
+      <div class="play-message" id="playMessage">Please wait 10 seconds...</div>
+      <div class="modal-buttons" id="modalButtons">
+        <button class="modal-btn show" onclick="window.open('https://passwordallinone.netlify.app','_blank')">
+          <div class="key-icon">
+            <div class="key-head"></div>
+            <div class="key-shaft"></div>
+            <div class="key-teeth"></div>
+          </div>
+          GET KEY
+        </button>
+        <button class="modal-btn show" onclick="neverShowAgain()">
+          <div class="lock-icon">
+            <div class="lock-body">
+              <div class="lock-hole"></div>
+            </div>
+          </div>
+          I HAVE KEY
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // চিরকালের জন্য পপআপ বন্ধ
+    function neverShowAgain(){
+      localStorage.setItem('noMorePopup','true');
+      document.getElementById('videoModal').style.display='none';
+      if(player) player.stopVideo();
+    }
+
+    function loadYouTubeAPI(){
+      var tag=document.createElement('script');
+      tag.src="https://www.youtube.com/iframe_api";
+      var firstScriptTag=document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag,firstScriptTag);
+    }
+    var player;
+    function onYouTubeIframeAPIReady(){
+      player=new YT.Player('ytPlayer',{
+        videoId:'O1BPtfBQcJY',
+        playerVars:{autoplay:1,mute:1,controls:1,rel:0,iv_load_policy:3},
+        events:{onReady:onPlayerReady,onStateChange:onPlayerStateChange}
+      });
+    }
+    function onPlayerReady(e){
+      e.target.playVideo();
+      setTimeout(()=>{e.target.unMute();},500);
+    }
+    function onPlayerStateChange(e){
+      const btns=document.getElementById('modalButtons');
+      const msg=document.getElementById('playMessage');
+      if(e.data==YT.PlayerState.PLAYING){
+        setTimeout(()=>{
+          btns.style.display='flex';
+          msg.style.display='none';
+        },10000);
+      }
+    }
+    function showVideoModal(){
+      if(localStorage.getItem('noMorePopup')==='true') return;
+      document.getElementById('videoModal').style.display='flex';
+      loadYouTubeAPI();
+    }
+    setTimeout(showVideoModal,2000);
+  </script>
+</body>
+</html>
